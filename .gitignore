@@ -1,0 +1,10 @@
+# Secrets — never commit
+.env
+*/.env
+**/*.key
+**/*.pem
+
+# Container runtime data
+vw-data/
+portainer_data/
+data/

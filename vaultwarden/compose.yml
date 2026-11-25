@@ -1,0 +1,18 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:1.32.5
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: "https://${VAULT_DOMAIN}"
+      SIGNUPS_ALLOWED: "false"        # invite-only after your first account exists
+      ADMIN_TOKEN: "${ADMIN_TOKEN}"   # pulled from ../.env — never hardcode
+    volumes:
+      - vw-data:/data
+    ports:
+      - "127.0.0.1:8080:80"           # localhost only; reach via reverse proxy + TLS
+    security_opt:
+      - "no-new-privileges:true"
+
+volumes:
+  vw-data:
