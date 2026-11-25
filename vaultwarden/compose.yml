@@ -6,7 +6,7 @@ services:
     environment:
       DOMAIN: "https://${VAULT_DOMAIN}"
       SIGNUPS_ALLOWED: "false"        # invite-only after your first account exists
-      ADMIN_TOKEN: "${ADMIN_TOKEN}"   # pulled from ../.env — never hardcode
+      ADMIN_TOKEN: "${ADMIN_TOKEN}"   # from vaultwarden/.env (copy of ../.env.example) — never hardcode
     volumes:
       - vw-data:/data
     ports:
