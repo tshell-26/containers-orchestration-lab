@@ -38,7 +38,7 @@ Learning container fundamentals by running a Docker environment managed through 
 ## 2. Architecture
 
 ```text
- Kali Linux host
+ Parrot OS host
    └─ Docker engine
         ├─ Portainer (management plane, UI :9443)
         ├─ Vaultwarden stack  (password manager)  ── reverse proxy ──> clients
@@ -47,7 +47,7 @@ Learning container fundamentals by running a Docker environment managed through 
 
 ```mermaid
 flowchart TD
-    H[Kali Linux Host] --> D[Docker Engine]
+    H[Parrot OS Host] --> D[Docker Engine]
     D --> P[Portainer - mgmt plane]
     D --> V[Vaultwarden - password manager]
     D --> F[Future stacks / k3s]
@@ -68,7 +68,7 @@ flowchart TD
 ## 4. Install Docker
 
 ```bash
-# On the Kali Linux host
+# On the Parrot OS host
 sudo apt update && sudo apt -y install ca-certificates curl
 curl -fsSL https://get.docker.com | sudo sh
 sudo usermod -aG docker "$USER"     # log out/in so group membership applies
